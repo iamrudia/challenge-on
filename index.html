@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#76849b" />
+    <title>챌린지 온</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2228%22 fill=%22%2376849b%22/><path d=%22M50 18 61 39l24 4-17 16 4 23-22-12-22 12 4-23-17-16 24-4z%22 fill=%22white%22/></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <button class="avatar" type="button" aria-label="프로필">
+          <span>민</span>
+        </button>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.5 15 8l5.9 1-4.3 4.2 1 5.9-5.6-3-5.6 3 1-5.9L3.1 9l5.9-1z"/></svg>
+          </span>
+          <strong>챌린지 온</strong>
+        </div>
+        <button class="icon-button" id="openAddTop" type="button" aria-label="습관 추가">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </header>
+
+      <section class="summary-card">
+        <div class="summary-heading">
+          <div>
+            <p id="todayLabel"></p>
+            <h1>오늘의 챌린지</h1>
+          </div>
+          <div class="level-badge" aria-label="레벨 8">
+            <span>LV.</span><strong>8</strong>
+          </div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-track" aria-label="오늘의 달성률">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <strong id="progressText">0%</strong>
+        </div>
+      </section>
+
+      <section class="week-card" aria-label="이번 주 기록">
+        <div class="week-days" id="weekDays"></div>
+      </section>
+
+      <section class="habit-section">
+        <div class="section-heading">
+          <h2>나의 습관</h2>
+          <button class="text-button" id="openAddInline" type="button">+ 추가</button>
+        </div>
+        <div class="habit-list" id="habitList"></div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="주요 메뉴">
+        <button class="nav-item active" type="button" data-view="today">
+          <svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
+          <span>오늘</span>
+        </button>
+        <button class="nav-item" type="button" data-view="calendar">
+          <svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1z"/></svg>
+          <span>캘린더</span>
+        </button>
+        <button class="nav-fab" id="openAddFab" type="button" aria-label="습관 추가">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button class="nav-item" type="button" data-view="stats">
+          <svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+          <span>통계</span>
+        </button>
+        <button class="nav-item" type="button" data-view="profile">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 3.5-6 8-6s7.2 1.8 8 6"/></svg>
+          <span>내 정보</span>
+        </button>
+      </nav>
+    </main>
+
+    <dialog class="habit-dialog" id="habitDialog">
+      <form method="dialog" id="habitForm">
+        <div class="dialog-heading">
+          <h2>새 습관 만들기</h2>
+          <button class="dialog-close" id="closeDialog" type="button" aria-label="닫기">×</button>
+        </div>
+        <label>
+          습관 이름
+          <input id="habitName" name="name" maxlength="24" placeholder="예: 영어 단어 10개 외우기" required />
+        </label>
+        <fieldset>
+          <legend>아이콘 선택</legend>
+          <div class="icon-picker" id="iconPicker">
+            <label><input type="radio" name="icon" value="book" checked /><span>📚</span></label>
+            <label><input type="radio" name="icon" value="water" /><span>💧</span></label>
+            <label><input type="radio" name="icon" value="run" /><span>🏃</span></label>
+            <label><input type="radio" name="icon" value="pen" /><span>✏️</span></label>
+            <label><input type="radio" name="icon" value="sleep" /><span>🌙</span></label>
+          </div>
+        </fieldset>
+        <label>
+          목표 연속 일수
+          <input id="habitGoal" name="goal" type="number" min="1" max="365" value="30" required />
+        </label>
+        <button class="submit-button" type="submit">습관 시작하기</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
